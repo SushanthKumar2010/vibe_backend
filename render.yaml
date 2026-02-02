@@ -1,0 +1,15 @@
+# Render Blueprint - Teengro backend
+# Deploy: connect repo, select backend folder as root, or use this file.
+services:
+  - type: web
+    name: teengro-api
+    runtime: python
+    region: oregon
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: FRONTEND_URL
+        sync: false
