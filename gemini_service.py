@@ -1,5 +1,5 @@
 """Gemini AI service for Teengro Study Assistant."""
-import google.generativeai as genai
+import google.genai as genai
 from config import get_settings
 
 
@@ -32,3 +32,4 @@ def chat(user_message: str, history: list[dict] | None = None) -> str:
     chat_session = model.start_chat(history=history)
     response = chat_session.send_message(user_message)
     return response.text
+
